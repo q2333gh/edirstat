@@ -1,0 +1,19 @@
+name: Windows Packages (dry run)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dist:
+    name: seaworthy (Windows package)
+    uses: xangelix/seaworthy/.github/workflows/dist.yml@21a23431487ca40f2f249c0edde938efc8e09b1e # seaworthy 21a23431487c
+    permissions:
+      contents: read
+    with:
+      platforms: windows
+      release: false
+      ci-test-keys: false
+      retention-days: 3
